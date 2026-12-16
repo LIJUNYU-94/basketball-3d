@@ -1,0 +1,12 @@
+{
+  "name": "threeserver",
+  "version": "1.0.0",
+  "description": "3D Basketball 1VS1 WebSocket Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}

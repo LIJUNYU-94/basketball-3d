@@ -1,0 +1,285 @@
+// =====================================================
+// PLAYER DEFAULT
+// =====================================================
+
+const defaultPlayer = {
+
+  info: {
+    name: "Default Player",
+    number: 0,
+    team: "",
+    position: "G",
+  },
+
+  body: {
+    height: 180,          // cm
+    vertical: 1.00,       // 弹跳倍率（影响扣篮/上篮距离）
+    speed: 1.00,          // 移动速度倍率
+    strength: 1.00,       // 力量倍率（以后对抗、扣篮）
+  },
+
+  shooting: {
+    closeShot: 1.00,      // 近距离命中
+    midShot: 1.00,        // 中投
+    threeShot: 1.00,      // 三分
+
+    timingPenalty: 1.00,  // 出手角度惩罚倍率
+                            // 越低越容易Green
+  },
+
+  finishing: {
+    dunkRate: 1.00,
+    layupRate: 1.00,
+  },
+
+  dribble: {
+    handle: 1.00,         // 控球能力（以后失误、变向）
+    driveSpeed: 1.00,     // 突破速度倍率
+  },
+
+  defense: {
+    stealRate: 1.00,
+    blockRate: 1.00,
+  },
+
+  mentality: {
+
+    confidence: 1.00,
+
+    // 连进增长速度
+    confidenceUpRate: 1.00,
+
+    // 连铁下降速度
+    confidenceDownRate: 1.00,
+
+    // 上限
+    confidenceCap: 1.20,
+
+    // 下限
+    confidenceFloor: 0.80,
+  }
+
+};
+
+
+// =====================================================
+// CREATE PLAYER
+// =====================================================
+
+function createPlayer(data = {}) {
+
+  return {
+
+    info: {
+      ...defaultPlayer.info,
+      ...data.info,
+    },
+
+    body: {
+      ...defaultPlayer.body,
+      ...data.body,
+    },
+
+    shooting: {
+      ...defaultPlayer.shooting,
+      ...data.shooting,
+    },
+
+    finishing: {
+      ...defaultPlayer.finishing,
+      ...data.finishing,
+    },
+
+    dribble: {
+      ...defaultPlayer.dribble,
+      ...data.dribble,
+    },
+
+    defense: {
+      ...defaultPlayer.defense,
+      ...data.defense,
+    },
+
+    mentality: {
+      ...defaultPlayer.mentality,
+      ...data.mentality,
+    }
+
+  };
+
+}
+
+
+// =====================================================
+// PLAYER DATABASE
+// =====================================================
+
+const Players = {
+
+  //----------------------------------------------------
+  // Default
+  //----------------------------------------------------
+
+  default: createPlayer(),
+
+
+  //----------------------------------------------------
+  // Stephen Curry
+  //----------------------------------------------------
+
+  curry: createPlayer({
+
+    info: {
+      name: "Stephen Curry",
+      number: 30,
+      team: "GSW",
+      position: "PG",
+    },
+
+    body: {
+      height: 188,
+      speed: 1.08,
+    },
+
+    shooting: {
+      closeShot: 1.05,
+      midShot: 1.10,
+      threeShot: 1.20,
+
+      // 对角度要求没那么严格
+      timingPenalty: 0.75,
+    },
+
+    dribble: {
+      handle: 1.20,
+      driveSpeed: 1.10,
+    },
+
+    defense: {
+      stealRate: 1.05,
+      blockRate: 0.75,
+    },
+
+    mentality: {
+      confidenceCap: 1.35,
+      confidenceUpRate: 1.80,
+      confidenceDownRate: 0.60,
+    }
+
+  }),
+
+
+  //----------------------------------------------------
+  // LeBron James
+  //----------------------------------------------------
+
+  lebron: createPlayer({
+
+    info: {
+      name: "LeBron James",
+      number: 23,
+      team: "LAL",
+      position: "SF",
+    },
+
+    body: {
+      height: 206,
+      vertical: 1.12,
+      speed: 1.08,
+      strength: 1.25,
+    },
+
+    shooting: {
+      closeShot: 1.15,
+      midShot: 1.02,
+      threeShot: 0.95,
+      timingPenalty: 0.95,
+    },
+
+    finishing: {
+      dunkRate: 1.25,
+      layupRate: 1.15,
+    },
+
+    dribble: {
+      handle: 1.08,
+      driveSpeed: 1.10,
+    },
+
+    defense: {
+      stealRate: 1.05,
+      blockRate: 1.10,
+    },
+
+    mentality: {
+      confidenceCap: 1.25,
+      confidenceUpRate: 1.20,
+      confidenceDownRate: 0.70,
+    }
+
+  }),
+
+
+  //----------------------------------------------------
+  // Giannis Antetokounmpo
+  //----------------------------------------------------
+
+  giannis: createPlayer({
+
+    info: {
+      name: "Giannis Antetokounmpo",
+      number: 34,
+      team: "MIL",
+      position: "PF",
+    },
+
+    body: {
+      height: 211,
+      vertical: 1.20,
+      speed: 1.10,
+      strength: 1.35,
+    },
+
+    shooting: {
+      closeShot: 1.20,
+      midShot: 0.90,
+      threeShot: 0.70,
+      timingPenalty: 1.05,
+    },
+
+    finishing: {
+      dunkRate: 1.40,
+      layupRate: 1.20,
+    },
+
+    dribble: {
+      handle: 1.00,
+      driveSpeed: 1.15,
+    },
+
+    defense: {
+      stealRate: 1.10,
+      blockRate: 1.25,
+    },
+
+    mentality: {
+      confidenceCap: 1.15,
+      confidenceUpRate: 1.00,
+      confidenceDownRate: 0.90,
+    }
+
+  })
+
+};
+
+
+// =====================================================
+// CURRENT PLAYER
+// =====================================================
+
+let currentPlayer = Players.default;
+
+// 例如：
+// currentPlayer = Players.curry;
+// currentPlayer = Players.lebron;
+// currentPlayer = Players.giannis;

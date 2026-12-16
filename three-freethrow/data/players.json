@@ -1,0 +1,1191 @@
+{
+  "curry": {
+    "info": {
+      "name": "Stephen Curry",
+      "number": 30,
+      "team": "GSW",
+      "position": "PG",
+      "jerseyColor": "#1d4ed8",
+      "desc": "精密シューター"
+    },
+    "body": {
+      "height": 188,
+      "vertical": 0.85,
+      "speed": 1.08,
+      "strength": 0.85
+    },
+    "shooting": {
+      "closeShot": 1.05,
+      "midShot": 1.10,
+      "threeShot": 1.25,
+      "timingPenalty": 0.32
+    },
+    "finishing": {
+      "dunkRate": 0.5,
+      "layupRate": 1.15
+    },
+    "dribble": {
+      "handle": 1.20,
+      "driveSpeed": 1.10
+    },
+    "defense": {
+      "stealRate": 1.05,
+      "blockRate": 0.75
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.35,
+      "confidenceFloor": 0.90,
+      "confidenceUpRate": 0.06,
+      "confidenceDownRate": 0.08
+    }
+  },
+  "jordan": {
+    "info": {
+      "name": "Michael Jordan",
+      "number": 23,
+      "team": "CHI",
+      "position": "SG",
+      "jerseyColor": "#dc2626",
+      "desc": "バスケットボールの神"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 1.30,
+      "speed": 1.12,
+      "strength": 1.10
+    },
+    "shooting": {
+      "closeShot": 1.25,
+      "midShot": 1.28,
+      "threeShot": 0.82,
+      "timingPenalty": 0.5
+    },
+    "finishing": {
+      "dunkRate": 1.75,
+      "layupRate": 1.30
+    },
+    "dribble": {
+      "handle": 1.15,
+      "driveSpeed": 1.15
+    },
+    "defense": {
+      "stealRate": 1.30,
+      "blockRate": 1.05
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.40,
+      "confidenceFloor": 0.92,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.06
+    }
+  },
+  "kobe": {
+    "info": {
+      "name": "Kobe Bryant",
+      "number": 24,
+      "team": "LAL",
+      "position": "SG",
+      "jerseyColor": "#facc15",
+      "desc": "マンバメンタリティ"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 1.18,
+      "speed": 1.08,
+      "strength": 1.05
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.32,
+      "threeShot": 1.02,
+      "timingPenalty": 0.72
+    },
+    "finishing": {
+      "dunkRate": 1.45,
+      "layupRate": 1.25
+    },
+    "dribble": {
+      "handle": 1.18,
+      "driveSpeed": 1.10
+    },
+    "defense": {
+      "stealRate": 1.15,
+      "blockRate": 0.95
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.45,
+      "confidenceFloor": 0.88,
+      "confidenceUpRate": 0.055,
+      "confidenceDownRate": 0.08
+    }
+  },
+  "durant": {
+    "info": {
+      "name": "Kevin Durant",
+      "number": 35,
+      "team": "PHX",
+      "position": "SF",
+      "jerseyColor": "#f97316",
+      "desc": "止められないスコアラー"
+    },
+    "body": {
+      "height": 211,
+      "vertical": 1.18,
+      "speed": 1.02,
+      "strength": 1.00
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.30,
+      "threeShot": 1.18,
+      "timingPenalty": 0.78
+    },
+    "finishing": {
+      "dunkRate": 1.35,
+      "layupRate": 1.18
+    },
+    "dribble": {
+      "handle": 1.10,
+      "driveSpeed": 1.05
+    },
+    "defense": {
+      "stealRate": 0.95,
+      "blockRate": 1.10
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.30,
+      "confidenceFloor": 0.90,
+      "confidenceUpRate": 0.045,
+      "confidenceDownRate": 0.08
+    }
+  },
+  "luka": {
+    "info": {
+      "name": "Luka Dončić",
+      "number": 77,
+      "team": "LAL",
+      "position": "PG",
+      "jerseyColor": "#1e40af",
+      "desc": "スローテンポの魔術師"
+    },
+    "body": {
+      "height": 201,
+      "vertical": 0.95,
+      "speed": 0.96,
+      "strength": 1.10
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.20,
+      "threeShot": 1.12,
+      "timingPenalty": 0.82
+    },
+    "finishing": {
+      "dunkRate": 1.10,
+      "layupRate": 1.28
+    },
+    "dribble": {
+      "handle": 1.30,
+      "driveSpeed": 1.08
+    },
+    "defense": {
+      "stealRate": 0.95,
+      "blockRate": 0.85
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.32,
+      "confidenceFloor": 0.88,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.09
+    }
+  },
+  "rose": {
+    "info": {
+      "name": "Derrick Rose",
+      "number": 1,
+      "team": "CHI",
+      "position": "PG",
+      "jerseyColor": "#dc2626",
+      "desc": "史上最年少MVP"
+    },
+    "body": {
+      "height": 191,
+      "vertical": 1.32,
+      "speed": 1.22,
+      "strength": 0.95
+    },
+    "shooting": {
+      "closeShot": 1.12,
+      "midShot": 1.05,
+      "threeShot": 0.88,
+      "timingPenalty": 0.90
+    },
+    "finishing": {
+      "dunkRate": 1.50,
+      "layupRate": 1.35
+    },
+    "dribble": {
+      "handle": 1.30,
+      "driveSpeed": 1.25
+    },
+    "defense": {
+      "stealRate": 1.05,
+      "blockRate": 0.80
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.30,
+      "confidenceFloor": 0.82,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.12
+    }
+  },
+  "iverson": {
+    "info": {
+      "name": "Allen Iverson",
+      "number": 3,
+      "team": "PHI",
+      "position": "PG",
+      "jerseyColor": "#2563eb",
+      "desc": "クロスオーバーキング"
+    },
+    "body": {
+      "height": 183,
+      "vertical": 1.08,
+      "speed": 1.24,
+      "strength": 0.72
+    },
+    "shooting": {
+      "closeShot": 1.12,
+      "midShot": 1.18,
+      "threeShot": 0.98,
+      "timingPenalty": 0.82
+    },
+    "finishing": {
+      "dunkRate": 0.70,
+      "layupRate": 1.32
+    },
+    "dribble": {
+      "handle": 1.40,
+      "driveSpeed": 1.28
+    },
+    "defense": {
+      "stealRate": 1.25,
+      "blockRate": 0.55
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.35,
+      "confidenceFloor": 0.82,
+      "confidenceUpRate": 0.06,
+      "confidenceDownRate": 0.12
+    }
+  },
+  "klay": {
+    "info": {
+      "name": "Klay Thompson",
+      "number": 11,
+      "team": "GSW",
+      "position": "SG",
+      "jerseyColor": "#1d4ed8",
+      "desc": "3&Dスペシャリスト"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 0.95,
+      "speed": 1.00,
+      "strength": 1.00
+    },
+    "shooting": {
+      "closeShot": 1.00,
+      "midShot": 1.18,
+      "threeShot": 1.23,
+      "timingPenalty": 0.40
+    },
+    "finishing": {
+      "dunkRate": 0.80,
+      "layupRate": 1.00
+    },
+    "dribble": {
+      "handle": 0.90,
+      "driveSpeed": 0.95
+    },
+    "defense": {
+      "stealRate": 1.12,
+      "blockRate": 0.90
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.18,
+      "confidenceFloor": 0.96,
+      "confidenceUpRate": 0.03,
+      "confidenceDownRate": 0.03
+    }
+  },
+  "jokic": {
+    "info": {
+      "name": "Nikola Jokić",
+      "number": 15,
+      "team": "DEN",
+      "position": "C",
+      "jerseyColor": "#1e3a8a",
+      "desc": "ポイントセンター"
+    },
+    "body": {
+      "height": 211,
+      "vertical": 0.82,
+      "speed": 0.82,
+      "strength": 1.35
+    },
+    "shooting": {
+      "closeShot": 1.28,
+      "midShot": 1.18,
+      "threeShot": 1.05,
+      "timingPenalty": 0.88
+    },
+    "finishing": {
+      "dunkRate": 1.18,
+      "layupRate": 1.25
+    },
+    "dribble": {
+      "handle": 1.05,
+      "driveSpeed": 0.90
+    },
+    "defense": {
+      "stealRate": 0.90,
+      "blockRate": 1.05
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.25,
+      "confidenceFloor": 0.94,
+      "confidenceUpRate": 0.04,
+      "confidenceDownRate": 0.05
+    }
+  },
+  "wembanyama": {
+    "info": {
+      "name": "Victor Wembanyama",
+      "number": 1,
+      "team": "SAS",
+      "position": "C",
+      "jerseyColor": "#111827",
+      "desc": "エイリアン"
+    },
+    "body": {
+      "height": 224,
+      "vertical": 1.35,
+      "speed": 1.00,
+      "strength": 1.02
+    },
+    "shooting": {
+      "closeShot": 1.18,
+      "midShot": 1.10,
+      "threeShot": 1.02,
+      "timingPenalty": 0.88
+    },
+    "finishing": {
+      "dunkRate": 1.70,
+      "layupRate": 1.15
+    },
+    "dribble": {
+      "handle": 0.95,
+      "driveSpeed": 0.98
+    },
+    "defense": {
+      "stealRate": 1.05,
+      "blockRate": 1.55
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.25,
+      "confidenceFloor": 0.88,
+      "confidenceUpRate": 0.04,
+      "confidenceDownRate": 0.08
+    }
+  },
+  "shaq": {
+    "info": {
+      "name": "Shaquille O'Neal",
+      "number": 34,
+      "team": "LAL",
+      "position": "C",
+      "jerseyColor": "#facc15",
+      "desc": "ペイントの怪物"
+    },
+    "body": {
+      "height": 216,
+      "vertical": 1.20,
+      "speed": 0.85,
+      "strength": 1.60
+    },
+    "shooting": {
+      "closeShot": 1.30,
+      "midShot": 0.45,
+      "threeShot": 0.20,
+      "timingPenalty": 1.15
+    },
+    "finishing": {
+      "dunkRate": 1.85,
+      "layupRate": 1.40
+    },
+    "dribble": {
+      "handle": 0.60,
+      "driveSpeed": 0.80
+    },
+    "defense": {
+      "stealRate": 0.75,
+      "blockRate": 1.30
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.18,
+      "confidenceFloor": 0.96,
+      "confidenceUpRate": 0.03,
+      "confidenceDownRate": 0.04
+    }
+  },
+  "kyrie": {
+    "info": {
+      "name": "Kyrie Irving",
+      "number": 11,
+      "team": "DAL",
+      "position": "PG",
+      "jerseyColor": "#1f2937",
+      "desc": "ハンドリングの魔術師"
+    },
+    "body": {
+      "height": 188,
+      "vertical": 1.05,
+      "speed": 1.15,
+      "strength": 0.82
+    },
+    "shooting": {
+      "closeShot": 1.18,
+      "midShot": 1.18,
+      "threeShot": 1.12,
+      "timingPenalty": 0.62
+    },
+    "finishing": {
+      "dunkRate": 0.75,
+      "layupRate": 1.40
+    },
+    "dribble": {
+      "handle": 1.45,
+      "driveSpeed": 1.22
+    },
+    "defense": {
+      "stealRate": 1.00,
+      "blockRate": 0.55
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.38,
+      "confidenceFloor": 0.85,
+      "confidenceUpRate": 0.06,
+      "confidenceDownRate": 0.10
+    }
+  },
+  "harden": {
+    "info": {
+      "name": "James Harden",
+      "number": 13,
+      "team": "HOU",
+      "position": "SG",
+      "jerseyColor": "#dc2626",
+      "desc": "ステップバックの達人"
+    },
+    "body": {
+      "height": 196,
+      "vertical": 0.90,
+      "speed": 0.95,
+      "strength": 1.00
+    },
+    "shooting": {
+      "closeShot": 1.05,
+      "midShot": 1.10,
+      "threeShot": 1.22,
+      "timingPenalty": 0.72
+    },
+    "finishing": {
+      "dunkRate": 0.90,
+      "layupRate": 1.20
+    },
+    "dribble": {
+      "handle": 1.35,
+      "driveSpeed": 1.10
+    },
+    "defense": {
+      "stealRate": 0.95,
+      "blockRate": 0.60
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.35,
+      "confidenceFloor": 0.84,
+      "confidenceUpRate": 0.055,
+      "confidenceDownRate": 0.10
+    }
+  },
+  "lillard": {
+    "info": {
+      "name": "Damian Lillard",
+      "number": 0,
+      "team": "MIL",
+      "position": "PG",
+      "jerseyColor": "#065f46",
+      "desc": "デイムタイム"
+    },
+    "body": {
+      "height": 188,
+      "vertical": 0.95,
+      "speed": 1.12,
+      "strength": 0.88
+    },
+    "shooting": {
+      "closeShot": 1.05,
+      "midShot": 1.08,
+      "threeShot": 1.24,
+      "timingPenalty": 0.45
+    },
+    "finishing": {
+      "dunkRate": 0.70,
+      "layupRate": 1.18
+    },
+    "dribble": {
+      "handle": 1.25,
+      "driveSpeed": 1.15
+    },
+    "defense": {
+      "stealRate": 0.90,
+      "blockRate": 0.55
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.42,
+      "confidenceFloor": 0.82,
+      "confidenceUpRate": 0.07,
+      "confidenceDownRate": 0.11
+    }
+  },
+  "kawhi": {
+    "info": {
+      "name": "Kawhi Leonard",
+      "number": 2,
+      "team": "LAC",
+      "position": "SF",
+      "jerseyColor": "#374151",
+      "desc": "クロー"
+    },
+    "body": {
+      "height": 201,
+      "vertical": 1.08,
+      "speed": 1.00,
+      "strength": 1.15
+    },
+    "shooting": {
+      "closeShot": 1.12,
+      "midShot": 1.25,
+      "threeShot": 1.12,
+      "timingPenalty": 0.65
+    },
+    "finishing": {
+      "dunkRate": 1.20,
+      "layupRate": 1.18
+    },
+    "dribble": {
+      "handle": 1.05,
+      "driveSpeed": 1.02
+    },
+    "defense": {
+      "stealRate": 1.35,
+      "blockRate": 1.10
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.22,
+      "confidenceFloor": 0.96,
+      "confidenceUpRate": 0.035,
+      "confidenceDownRate": 0.04
+    }
+  },
+  "westbrook": {
+    "info": {
+      "name": "Russell Westbrook",
+      "number": 0,
+      "team": "OKC",
+      "position": "PG",
+      "jerseyColor": "#2563eb",
+      "desc": "爆発力モンスター"
+    },
+    "body": {
+      "height": 193,
+      "vertical": 1.30,
+      "speed": 1.25,
+      "strength": 1.10
+    },
+    "shooting": {
+      "closeShot": 1.12,
+      "midShot": 0.95,
+      "threeShot": 0.82,
+      "timingPenalty": 0.98
+    },
+    "finishing": {
+      "dunkRate": 1.65,
+      "layupRate": 1.30
+    },
+    "dribble": {
+      "handle": 1.25,
+      "driveSpeed": 1.30
+    },
+    "defense": {
+      "stealRate": 1.15,
+      "blockRate": 0.90
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.40,
+      "confidenceFloor": 0.72,
+      "confidenceUpRate": 0.06,
+      "confidenceDownRate": 0.16
+    }
+  },
+  "bird": {
+    "info": {
+      "name": "Larry Bird",
+      "number": 33,
+      "team": "BOS",
+      "position": "SF",
+      "jerseyColor": "#15803d",
+      "desc": "天才シューター"
+    },
+    "body": {
+      "height": 206,
+      "vertical": 0.88,
+      "speed": 0.92,
+      "strength": 1.08
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.28,
+      "threeShot": 1.22,
+      "timingPenalty": 0.55
+    },
+    "finishing": {
+      "dunkRate": 0.65,
+      "layupRate": 1.15
+    },
+    "dribble": {
+      "handle": 0.95,
+      "driveSpeed": 0.90
+    },
+    "defense": {
+      "stealRate": 1.12,
+      "blockRate": 0.82
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.40,
+      "confidenceFloor": 0.95,
+      "confidenceUpRate": 0.06,
+      "confidenceDownRate": 0.05
+    }
+  },
+  "magic": {
+    "info": {
+      "name": "Magic Johnson",
+      "number": 32,
+      "team": "LAL",
+      "position": "PG",
+      "jerseyColor": "#facc15",
+      "desc": "ショータイム"
+    },
+    "body": {
+      "height": 206,
+      "vertical": 0.92,
+      "speed": 1.00,
+      "strength": 1.10
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.05,
+      "threeShot": 0.88,
+      "timingPenalty": 0.90
+    },
+    "finishing": {
+      "dunkRate": 1.05,
+      "layupRate": 1.25
+    },
+    "dribble": {
+      "handle": 1.22,
+      "driveSpeed": 1.08
+    },
+    "defense": {
+      "stealRate": 1.05,
+      "blockRate": 0.88
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.25,
+      "confidenceFloor": 0.92,
+      "confidenceUpRate": 0.04,
+      "confidenceDownRate": 0.06
+    }
+  },
+  "hakeem": {
+    "info": {
+      "name": "Hakeem Olajuwon",
+      "number": 34,
+      "team": "HOU",
+      "position": "C",
+      "jerseyColor": "#dc2626",
+      "desc": "ドリーム"
+    },
+    "body": {
+      "height": 213,
+      "vertical": 1.08,
+      "speed": 0.95,
+      "strength": 1.32
+    },
+    "shooting": {
+      "closeShot": 1.28,
+      "midShot": 1.15,
+      "threeShot": 0.40,
+      "timingPenalty": 1.00
+    },
+    "finishing": {
+      "dunkRate": 1.60,
+      "layupRate": 1.25
+    },
+    "dribble": {
+      "handle": 0.88,
+      "driveSpeed": 0.90
+    },
+    "defense": {
+      "stealRate": 1.00,
+      "blockRate": 1.45
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.22,
+      "confidenceFloor": 0.95,
+      "confidenceUpRate": 0.03,
+      "confidenceDownRate": 0.05
+    }
+  },
+  "dirk": {
+    "info": {
+      "name": "Dirk Nowitzki",
+      "number": 41,
+      "team": "DAL",
+      "position": "PF",
+      "jerseyColor": "#1d4ed8",
+      "desc": "フェイダウェイの帝王"
+    },
+    "body": {
+      "height": 213,
+      "vertical": 0.85,
+      "speed": 0.90,
+      "strength": 1.10
+    },
+    "shooting": {
+      "closeShot": 1.10,
+      "midShot": 1.35,
+      "threeShot": 1.12,
+      "timingPenalty": 0.62
+    },
+    "finishing": {
+      "dunkRate": 0.95,
+      "layupRate": 1.08
+    },
+    "dribble": {
+      "handle": 0.90,
+      "driveSpeed": 0.88
+    },
+    "defense": {
+      "stealRate": 0.82,
+      "blockRate": 0.95
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.30,
+      "confidenceFloor": 0.94,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.05
+    }
+  },
+  "tmac": {
+    "info": {
+      "name": "Tracy McGrady",
+      "number": 1,
+      "team": "ORL",
+      "position": "SF",
+      "jerseyColor": "#2563eb",
+      "desc": "眠れる天才"
+    },
+    "body": {
+      "height": 203,
+      "vertical": 1.20,
+      "speed": 1.12,
+      "strength": 1.02
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.22,
+      "threeShot": 1.08,
+      "timingPenalty": 0.72
+    },
+    "finishing": {
+      "dunkRate": 1.50,
+      "layupRate": 1.20
+    },
+    "dribble": {
+      "handle": 1.18,
+      "driveSpeed": 1.15
+    },
+    "defense": {
+      "stealRate": 1.00,
+      "blockRate": 0.95
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.48,
+      "confidenceFloor": 0.70,
+      "confidenceUpRate": 0.07,
+      "confidenceDownRate": 0.15
+    }
+  },
+  "paul_george": {
+    "info": {
+      "name": "Paul George",
+      "number": 13,
+      "team": "LAC",
+      "position": "SF",
+      "jerseyColor": "#1e3a8a",
+      "desc": "万能ウイング"
+    },
+    "body": {
+      "height": 203,
+      "vertical": 1.10,
+      "speed": 1.08,
+      "strength": 1.08
+    },
+    "shooting": {
+      "closeShot": 1.10,
+      "midShot": 1.18,
+      "threeShot": 1.16,
+      "timingPenalty": 0.72
+    },
+    "finishing": {
+      "dunkRate": 1.35,
+      "layupRate": 1.18
+    },
+    "dribble": {
+      "handle": 1.15,
+      "driveSpeed": 1.12
+    },
+    "defense": {
+      "stealRate": 1.25,
+      "blockRate": 1.05
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.30,
+      "confidenceFloor": 0.88,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.09
+    }
+  },
+  "derozan": {
+    "info": {
+      "name": "DeMar DeRozan",
+      "number": 11,
+      "team": "CHI",
+      "position": "SF",
+      "jerseyColor": "#dc2626",
+      "desc": "ミッドレンジ職人"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 1.05,
+      "speed": 1.02,
+      "strength": 1.05
+    },
+    "shooting": {
+      "closeShot": 1.18,
+      "midShot": 1.35,
+      "threeShot": 0.75,
+      "timingPenalty": 0.68
+    },
+    "finishing": {
+      "dunkRate": 1.15,
+      "layupRate": 1.22
+    },
+    "dribble": {
+      "handle": 1.15,
+      "driveSpeed": 1.08
+    },
+    "defense": {
+      "stealRate": 0.92,
+      "blockRate": 0.82
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.28,
+      "confidenceFloor": 0.92,
+      "confidenceUpRate": 0.045,
+      "confidenceDownRate": 0.06
+    }
+  },
+  "vince_carter": {
+    "info": {
+      "name": "Vince Carter",
+      "number": 15,
+      "team": "TOR",
+      "position": "SG",
+      "jerseyColor": "#7c3aed",
+      "desc": "ダンクキング"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 1.35,
+      "speed": 1.12,
+      "strength": 1.08
+    },
+    "shooting": {
+      "closeShot": 1.08,
+      "midShot": 1.05,
+      "threeShot": 1.02,
+      "timingPenalty": 0.82
+    },
+    "finishing": {
+      "dunkRate": 1.80,
+      "layupRate": 1.22
+    },
+    "dribble": {
+      "handle": 1.10,
+      "driveSpeed": 1.15
+    },
+    "defense": {
+      "stealRate": 0.95,
+      "blockRate": 0.90
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.35,
+      "confidenceFloor": 0.84,
+      "confidenceUpRate": 0.055,
+      "confidenceDownRate": 0.10
+    }
+  },
+  "jamal_crawford": {
+    "info": {
+      "name": "Jamal Crawford",
+      "number": 11,
+      "team": "LAC",
+      "position": "SG",
+      "jerseyColor": "#2563eb",
+      "desc": "ストリートマジシャン"
+    },
+    "body": {
+      "height": 196,
+      "vertical": 1.00,
+      "speed": 1.10,
+      "strength": 0.82
+    },
+    "shooting": {
+      "closeShot": 1.05,
+      "midShot": 1.15,
+      "threeShot": 1.12,
+      "timingPenalty": 0.72
+    },
+    "finishing": {
+      "dunkRate": 0.82,
+      "layupRate": 1.15
+    },
+    "dribble": {
+      "handle": 1.38,
+      "driveSpeed": 1.18
+    },
+    "defense": {
+      "stealRate": 0.82,
+      "blockRate": 0.45
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.45,
+      "confidenceFloor": 0.75,
+      "confidenceUpRate": 0.065,
+      "confidenceDownRate": 0.15
+    }
+  },
+  "peja": {
+    "info": {
+      "name": "Peja Stojaković",
+      "number": 16,
+      "team": "SAC",
+      "position": "SF",
+      "jerseyColor": "#7c2d12",
+      "desc": "ヨーロッパの狙撃手"
+    },
+    "body": {
+      "height": 208,
+      "vertical": 0.82,
+      "speed": 0.92,
+      "strength": 0.95
+    },
+    "shooting": {
+      "closeShot": 0.95,
+      "midShot": 1.22,
+      "threeShot": 1.28,
+      "timingPenalty": 0.40
+    },
+    "finishing": {
+      "dunkRate": 0.35,
+      "layupRate": 0.95
+    },
+    "dribble": {
+      "handle": 0.82,
+      "driveSpeed": 0.88
+    },
+    "defense": {
+      "stealRate": 0.80,
+      "blockRate": 0.72
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.35,
+      "confidenceFloor": 0.95,
+      "confidenceUpRate": 0.055,
+      "confidenceDownRate": 0.04
+    }
+  },
+  "lebron": {
+    "info": {
+      "name": "LeBron James",
+      "number": 23,
+      "team": "LAL",
+      "position": "SF",
+      "jerseyColor": "#475569",
+      "desc": "オールラウンドキング"
+    },
+    "body": {
+      "height": 206,
+      "vertical": 1.22,
+      "speed": 1.08,
+      "strength": 1.25
+    },
+    "shooting": {
+      "closeShot": 1.15,
+      "midShot": 1.02,
+      "threeShot": 0.95,
+      "timingPenalty": 0.95
+    },
+    "finishing": {
+      "dunkRate": 1.48,
+      "layupRate": 1.15
+    },
+    "dribble": {
+      "handle": 1.08,
+      "driveSpeed": 1.10
+    },
+    "defense": {
+      "stealRate": 1.05,
+      "blockRate": 1.10
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.20,
+      "confidenceFloor": 0.95,
+      "confidenceUpRate": 0.03,
+      "confidenceDownRate": 0.06
+    }
+  },
+  "giannis": {
+    "info": {
+      "name": "Giannis Antetokounmpo",
+      "number": 34,
+      "team": "MIL",
+      "position": "PF",
+      "jerseyColor": "#15803d",
+      "desc": "ギリシャの怪獣"
+    },
+    "body": {
+      "height": 211,
+      "vertical": 1.28,
+      "speed": 1.10,
+      "strength": 1.35
+    },
+    "shooting": {
+      "closeShot": 1.20,
+      "midShot": 0.90,
+      "threeShot": 0.70,
+      "timingPenalty": 1.05
+    },
+    "finishing": {
+      "dunkRate": 1.65,
+      "layupRate": 1.20
+    },
+    "dribble": {
+      "handle": 1.00,
+      "driveSpeed": 1.15
+    },
+    "defense": {
+      "stealRate": 1.10,
+      "blockRate": 1.25
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.25,
+      "confidenceFloor": 0.80,
+      "confidenceUpRate": 0.04,
+      "confidenceDownRate": 0.16
+    }
+  },
+  "jr_smith": {
+    "info": {
+      "name": "JR Smith",
+      "number": 5,
+      "team": "CLE",
+      "position": "SG",
+      "jerseyColor": "#b91c1c",
+      "desc": "極端な波の持ち主"
+    },
+    "body": {
+      "height": 198,
+      "vertical": 1.08,
+      "speed": 1.05,
+      "strength": 1.00
+    },
+    "shooting": {
+      "closeShot": 0.95,
+      "midShot": 1.00,
+      "threeShot": 1.09,
+      "timingPenalty": 0.80
+    },
+    "finishing": {
+      "dunkRate": 1.48,
+      "layupRate": 1.05
+    },
+    "dribble": {
+      "handle": 1.08,
+      "driveSpeed": 1.08
+    },
+    "defense": {
+      "stealRate": 0.95,
+      "blockRate": 0.90
+    },
+    "mentality": {
+      "confidence": 1.0,
+      "confidenceCap": 1.50,
+      "confidenceFloor": 0.20,
+      "confidenceUpRate": 0.05,
+      "confidenceDownRate": 0.30
+    }
+  }
+}

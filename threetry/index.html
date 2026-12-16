@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D バスケットボール シミュレーター</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+
+<body>
+  <div id="webgl-container"></div>
+
+  <!-- 画面左上角独立精致球员切换按钮 (默认 Mode 选择阶段 100% 隐藏) -->
+  <button id="switch-player-btn" class="top-left-btn interactive" style="display: none;">
+    <span style="font-size: 1rem;">🏀</span>
+    <span class="btn-text">選手切替</span>
+  </button>
+
+  <div class="ui-layer">
+    <!-- ── 1. 新增模式选择 Modal (MODE SELECT) ── -->
+    <div id="mode-select-overlay" class="mode-select-overlay interactive">
+      <div class="mode-select-card-container">
+        <div class="mode-header">
+          <h2>3D BASKETBALL</h2>
+          <p>ゲームモードを選択してください</p>
+        </div>
+        <div class="mode-cards-grid">
+          <!-- トレーニングモード -->
+          <div id="mode-btn-training" class="mode-card">
+            <div class="mode-icon">🏀</div>
+            <div class="mode-title">トレーニングモード</div>
+            <div class="mode-desc">シングルプレイヤー自由練習 · スキル検証</div>
+            <button class="btn-mode-enter">スタート</button>
+          </div>
+          <!-- 1VS1モード -->
+          <div id="mode-btn-1vs1" class="mode-card highlight">
+            <div class="mode-icon">⚡</div>
+            <div class="mode-title">1VS1モード</div>
+            <div class="mode-desc">オンライン対戦ロビー · リアルタイムマッチ</div>
+            <button class="btn-mode-enter highlight">ロビーへ入る</button>
+          </div>
+          <!-- フリースローモード -->
+          <div id="mode-btn-freethrow" class="mode-card gold">
+            <div class="mode-icon">🎯</div>
+            <div class="mode-title">フリースローモード</div>
+            <div class="mode-desc">5投フリースローチャレンジ · 精度勝負</div>
+            <button class="btn-mode-enter gold">スタート</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. 新增 1VS1 Lobby 大厅 Modal ── -->
+    <div id="lobby-overlay" class="lobby-overlay interactive hidden">
+      <div class="lobby-container">
+        <div class="lobby-header">
+          <div class="lobby-title-group">
+            <h2>1VS1 MATCH LOBBY</h2>
+            <p>対戦部屋を選択して参加してください</p>
+          </div>
+          <button id="btn-lobby-back" class="btn-secondary">← モード選択へ戻る</button>
+        </div>
+
+        <!-- 4 个房间网格 (PC 满屏一屏展示，可向下滚动) -->
+        <div id="lobby-rooms-grid" class="lobby-rooms-grid">
+          <!-- JS 动态渲染 4 个房间小场馆桌卡 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. 新增 Room 对战准备 Modal ── -->
+    <div id="room-overlay" class="room-overlay interactive hidden">
+      <div class="room-container">
+        <div class="room-header">
+          <button id="btn-room-leave" class="btn-secondary">← ロビーへ戻る</button>
+          <div id="room-title" class="room-title">ROOM 1</div>
+          <div class="room-header-placeholder"></div>
+        </div>
+
+        <!-- 左右 Player Slots 对战台 -->
+        <div class="room-versus-stage">
+          <!-- Player 1 Slot (Left) -->
+          <div id="room-slot-p1" class="room-player-slot">
+            <div class="slot-badge p1">PLAYER 1</div>
+            <div class="avatar-box">
+              <span id="p1-avatar-jersey" class="jersey-num">--</span>
+            </div>
+            <div id="p1-name" class="player-slot-name">WAITING FOR PLAYER</div>
+            <div id="p1-star" class="player-slot-star">使用球星: <span>未選択</span></div>
+            <div id="p1-status-tag" class="status-tag waiting">WAITING</div>
+
+            <div class="slot-stats-preview">
+              <div class="stat-item"><span>GAMES</span><b id="p1-stat-games">12</b></div>
+              <div class="stat-item"><span>WIN RATE</span><b id="p1-stat-rate">68%</b></div>
+            </div>
+          </div>
+
+          <!-- 房间中央 篮球场对战分割标 -->
+          <div class="versus-divider">
+            <div class="court-mini-graphic">
+              <div class="mini-hoop"></div>
+              <div class="mini-paint"></div>
+              <div class="mini-ball">🏀</div>
+            </div>
+            <div class="vs-text">VS</div>
+          </div>
+
+          <!-- Player 2 Slot (Right) -->
+          <div id="room-slot-p2" class="room-player-slot">
+            <div class="slot-badge p2">PLAYER 2</div>
+            <div class="avatar-box">
+              <span id="p2-avatar-jersey" class="jersey-num">--</span>
+            </div>
+            <div id="p2-name" class="player-slot-name">WAITING FOR PLAYER</div>
+            <div id="p2-star" class="player-slot-star">使用球星: <span>未選択</span></div>
+            <div id="p2-status-tag" class="status-tag waiting">WAITING</div>
+
+            <div class="slot-stats-preview">
+              <div class="stat-item"><span>GAMES</span><b id="p2-stat-games">8</b></div>
+              <div class="stat-item"><span>WIN RATE</span><b id="p2-stat-rate">50%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room 底部控制栏 -->
+        <div class="room-controls-bar">
+          <button id="btn-room-select-player" class="btn-action">選手を選択</button>
+          <button id="btn-room-ready" class="btn-action ready" disabled>READY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. 双方 Ready 倒计时 Overlay ── -->
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <div id="countdown-number" class="countdown-number">3</div>
+      <div id="countdown-subtitle" class="countdown-subtitle">MATCH STARTING...</div>
+    </div>
+
+    <div class="top-bar">
+      <div id="header-panel" class="header-panel interactive hidden">
+        <div class="title-group">
+          <h1>3D バスケットボール シミュレーター</h1>
+          <p>方向キー: 移動 | A: スプリント | D: 蓄力投篮 | S: 上篮 / 防守抢断 | E: 扣篮 / 防守盖帽 | W: 变向过人</p>
+        </div>
+        <div class="stats-pills">
+          <div id="pill-height" class="pill highlight">身長: <span>1.88m (Stephen Curry)</span></div>
+          <div id="pill-dist" class="pill highlight">距離: <span>4.0m</span></div>
+          <div id="pill-d-prob" class="pill highlight">D基礎確率: <span>89.0%</span></div>
+          <div id="pill-confidence" class="pill highlight">Confidence: <span>1.00 (NORMAL)</span></div>
+          <div id="pill-streak" class="pill highlight">Streak: <span>0🔥</span></div>
+          <div id="pill-speed" class="pill highlight">Speed: <span>1.08x</span></div>
+          <div id="pill-final-prob" class="pill highlight">最終命中率: <span>89.0%</span></div>
+          <div id="pill-s-skill" class="pill highlight">S攻撃: <span>レイアップ (95.0%)</span></div>
+          <div id="pill-e-skill" class="pill highlight">E攻撃: <span>ダンク (90.0%)</span></div>
+          <div id="pill-angle" class="pill highlight">出手角度: <span>45.0° (100%)</span></div>
+        </div>
+      </div>
+
+      <div id="scoreboard-panel" class="scoreboard-panel interactive">
+        <div class="score-box">
+          <div class="score-label">TOTAL PTS</div>
+          <div id="score-pts" class="score-value total">0</div>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-box">
+          <div class="score-label">2PT (成功 / 試投)</div>
+          <div id="score-2p" class="score-value">0 / 0</div>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-box">
+          <div class="score-label">3PT (成功 / 試投)</div>
+          <div id="score-3p" class="score-value">0 / 0</div>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-box">
+          <div class="score-label">FG%</div>
+          <div id="score-rate" class="score-value">0.0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 1VS1 比赛专属 Match Score Panel ── -->
+    <div id="match-score-panel" class="match-score-panel hidden">
+      <div class="match-player p1">
+        <div id="match-p1-name" class="p-name">Player 1</div>
+        <div id="match-p1-star" class="p-star">Stephen Curry</div>
+      </div>
+      <div class="match-score-box">
+        <span id="match-score-p1" class="score-num p1">0</span>
+        <span class="score-divider">:</span>
+        <span id="match-score-p2" class="score-num p2">0</span>
+      </div>
+      <div class="match-player p2">
+        <div id="match-p2-name" class="p-name">Player 2</div>
+        <div id="match-p2-star" class="p-star">LeBron James</div>
+      </div>
+    </div>
+
+    <!-- ── 1VS1 GAME OVER 21分结算 Modal ── -->
+    <div id="game-over-overlay" class="game-over-overlay interactive hidden">
+      <div class="game-over-box">
+        <div class="game-over-badge">FIRST TO 21 MATCH</div>
+        <h1 class="game-over-title">GAME OVER</h1>
+        <div id="game-over-winner" class="winner-announcement">Player 1 WIN!</div>
+        <div id="game-over-score" class="final-score">21 - 17</div>
+        <button id="btn-game-over-lobby" class="btn-primary">LOBBYへ戻る</button>
+      </div>
+    </div>
+
+    <!-- ── フリースロー専用 Status Panel ── -->
+    <div id="freethrow-panel" class="freethrow-panel interactive hidden">
+      <div class="freethrow-badge">FREE THROW</div>
+      <div class="freethrow-stats">
+        <div class="freethrow-stat-box">
+          <span class="stat-label">投球数</span>
+          <span id="freethrow-shot-text" class="stat-val">1 / 5 投目</span>
+        </div>
+        <div class="freethrow-divider"></div>
+        <div class="freethrow-stat-box">
+          <span class="stat-label">成功数</span>
+          <span id="freethrow-made-text" class="stat-val made">成功：0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── フリースロー結果 Modal ── -->
+    <div id="freethrow-result-overlay" class="freethrow-result-overlay interactive hidden">
+      <div class="freethrow-result-box">
+        <div class="freethrow-result-badge">FREE THROW CHALLENGE</div>
+        <h1 id="freethrow-result-title" class="freethrow-result-title">EXCELLENT</h1>
+        <div id="freethrow-result-score" class="freethrow-result-score">5 / 5</div>
+        <div class="freethrow-result-actions">
+          <button id="btn-freethrow-retry" class="btn-primary">もう一度</button>
+          <button id="btn-freethrow-back" class="btn-secondary">戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast">完璧なタイミング！ 45.0°</div>
+
+    <!-- ── 球员选择 Modal 蒙层 (复用) ── -->
+    <div id="player-select-overlay" class="player-select-overlay interactive hidden">
+      <div class="select-container">
+        <div class="select-header">
+          <div class="select-header-title">
+            <h2>SELECT YOUR PLAYER</h2>
+            <p>選手を選択してください</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-pos="ALL">ALL</button>
+            <button class="filter-tab" data-pos="PG">PG</button>
+            <button class="filter-tab" data-pos="SG">SG</button>
+            <button class="filter-tab" data-pos="SF">SF</button>
+            <button class="filter-tab" data-pos="PF">PF</button>
+            <button class="filter-tab" data-pos="C">C</button>
+          </div>
+        </div>
+
+        <div class="player-cards-grid">
+          <!-- 动态读取 players.json 统一由 player-select.js 渲染卡片 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 1.5 秒 Loading 加载层 ── -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <div class="loading-title">SWITCHING PLAYER</div>
+      <div id="loading-player-name" class="loading-sub">PREPARING STEPHEN CURRY (#30)</div>
+    </div>
+
+    <div class="controls-container">
+      <div id="default-key-hints" class="key-hints interactive">
+        <span>移動: <span class="key-badge">↑</span><span class="key-badge">↓</span><span class="key-badge">←</span><span
+            class="key-badge">→</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>スプリント: <span class="key-badge">A</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>投篮: <span class="key-badge">D</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>上篮/抢断: <span class="key-badge">S</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>扣篮/盖帽: <span class="key-badge">E</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>ドリブル: <span class="key-badge">W</span></span>
+        <span style="margin: 0 6px; opacity: 0.3;">|</span>
+        <span>パネル表示: <span class="key-badge">P</span></span>
+        <button id="cam-btn" class="btn-camera interactive"
+          style="margin-left: 12px; padding: 4px 12px; font-size: 0.78rem;">📷 カメラ切替</button>
+      </div>
+      <div id="freethrow-key-hints" class="key-hints interactive hidden">
+        <span><span class="key-badge">D</span>：シュート</span>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

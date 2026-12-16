@@ -1,0 +1,257 @@
+================================================================================
+          Three.js 核心语法与高级实战教程（基于 threetry 项目）
+================================================================================
+
+【项目评估与学习价值】
+threetry 项目是一个非常棒的 Three.js 从入门到进阶的实战学习案例！
+它不仅涵盖了 Three.js 的“三大件”（场景、相机、渲染器），还深度涉及了：
+1. 3D 层级关节点组装 (Group / Graph Scene Tree)
+2. 动态 Canvas 贴图生成 (CanvasTexture)
+3. 外部烘焙 3D 模型加载 (GLTFLoader)
+4. 基于物理的灯光与软阴影系统 (PBR / SpotLight / PCFSoftShadowMap)
+5. 三维空间向量数学 (Vector3) 与 轨迹运动
+
+以下是针对 threetry 项目中使用的 Three.js 核心语法、常用结构与最佳实践的详细解构。
+
+--------------------------------------------------------------------------------
+一、Three.js 基础设施四大件 (Infrastructure)
+--------------------------------------------------------------------------------
+
+1. 场景构造与全局环境设置 (Scene & Fog)
+   --------------------------------------------------
+   // 创建 3D 场景容器
+   const scene = new THREE.Scene();
+   scene.background = new THREE.Color(0x0f172a); // 背景色 (十六进制)
+
+   // 场景指数雾化效果 (颜色, 雾气密度) - 增强远景空间深邃感
+   scene.fog = new THREE.FogExp2(0x0f172a, 0.015);
+
+
+2. 透视相机配置 (PerspectiveCamera)
+   --------------------------------------------------
+   // 参数说明: PerspectiveCamera(视场角 fov, 宽高比 aspect, 近裁剪面 near, 远裁剪面 far)
+   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+   camera.position.set(3.2, 2.5, 1.2); // 设置相机三维坐标
+
+
+3. WebGL 渲染器配置 (WebGLRenderer)
+   --------------------------------------------------
+   const renderer = new THREE.WebGLRenderer({
+     antialias: true, // 开启抗锯齿 (使几何体边缘顺滑)
+     alpha: false     // 是否透明背景
+   });
+   renderer.setSize(window.innerWidth, window.innerHeight);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // 匹配高分屏 DPR
+
+   // 开启阴影映射 (Shadow Maps)
+   renderer.shadowMap.enabled = true;
+   renderer.shadowMap.type = THREE.PCFSoftShadowMap; // 柔和软阴影算法
+
+   // 设置输出色彩编码为 sRGB (保证材质贴图色彩不偏色)
+   renderer.outputEncoding = THREE.sRGBEncoding;
+
+   // 将渲染器 DOM 挂载到 HTML 页面
+   container.appendChild(renderer.domElement);
+
+
+4. 主渲染循环与窗口响应 (Render Loop & Resize)
+   --------------------------------------------------
+   function animate() {
+     requestAnimationFrame(animate); // 浏览器高效重绘回调
+     
+     // 逐帧渲染画面
+     renderer.render(scene, camera);
+   }
+   animate();
+
+   // 窗口调整大小时更新相机与渲染器
+   window.addEventListener('resize', () => {
+     camera.aspect = window.innerWidth / window.innerHeight;
+     camera.updateProjectionMatrix(); // 必须调用：更新投影矩阵！
+     renderer.setSize(window.innerWidth, window.innerHeight);
+   });
+
+
+--------------------------------------------------------------------------------
+二、几何体 (Geometry) 与 材质 (Material) 系统
+--------------------------------------------------------------------------------
+
+Three.js 的网格物体 Mesh = 几何体 Geometry + 材质 Material。
+
+1. 常用标准几何体构造函数
+   --------------------------------------------------
+   - 立方体:   new THREE.BoxGeometry(width, height, depth)
+   - 圆柱体:   new THREE.CylinderGeometry(topRadius, bottomRadius, height, radialSegments)
+   - 球体:     new THREE.SphereGeometry(radius, widthSegments, heightSegments)
+   - 平面:     new THREE.PlaneGeometry(width, height)
+
+   示例（threetry 中的篮球）：
+   const ballGeo = new THREE.SphereGeometry(0.15, 32, 32);
+
+
+2. 基于物理渲染的标准材质 (MeshStandardMaterial - PBR)
+   --------------------------------------------------
+   支持真实的受光照射、粗糙度与金属感表现。
+
+   const ballMat = new THREE.MeshStandardMaterial({
+     map: texture,       // 颜色贴图 Map
+     roughness: 0.5,     // 粗糙度 (0.0 镜面反射 ~ 1.0 完全漫反射)
+     metalness: 0.1      // 金属感 (0.0 非金属 ~ 1.0 纯金属)
+   });
+
+   const ball = new THREE.Mesh(ballGeo, ballMat);
+   ball.castShadow = true; // 开启物体产生阴影
+   scene.add(ball);
+
+
+--------------------------------------------------------------------------------
+三、层级嵌套组 (THREE.Group) 与 人物关节分级旋转
+--------------------------------------------------------------------------------
+
+threetry 项目中手捏 1.8 米人偶的关键技巧，就是利用了 THREE.Group 的层级树结构（Graph Scene Tree）。
+
+1. 为什么使用 THREE.Group？
+   --------------------------------------------------
+   当给一个 Group 设置旋转/移动时，添加在它内部的所有子 Mesh 都会跟随做“相对局部坐标”的运动。
+
+2. 人物关节构造示例（肩膀 -> 肘部 -> 手臂）：
+   --------------------------------------------------
+   // 创建肩膀组 (旋转点在肩部 0.20, 1.40, 0)
+   const rightShoulder = new THREE.Group();
+   rightShoulder.position.set(0.20, 1.40, 0);
+
+   // 上臂 (挂在肩膀组下，Y轴相对向下偏移 0.15m)
+   const rightUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.35, 16), skinMat);
+   rightUpperArm.position.set(0, -0.15, 0.05);
+   rightShoulder.add(rightUpperArm);
+
+   // 肘部组 (挂在肩膀组下，旋转轴在肘关节处)
+   const rightElbow = new THREE.Group();
+   rightElbow.position.set(0, -0.30, 0.08);
+
+   // 前臂 (挂在肘部组下)
+   const rightForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.32, 16), skinMat);
+   rightForearm.position.set(0, -0.12, 0.08);
+   rightElbow.add(rightForearm);
+
+   rightShoulder.add(rightElbow);
+   playerGroup.add(rightShoulder);
+   scene.add(playerGroup);
+
+   👉 优点：当改变 `rightShoulder.rotation.x` 时，上臂、肘部、前臂都会同时绕着肩关节自然旋转！
+
+
+--------------------------------------------------------------------------------
+四、动态 Canvas 贴图生成 (THREE.CanvasTexture)
+--------------------------------------------------------------------------------
+
+项目中的篮球花纹和 FIBA 木地板并非加载外部 JPG 图，而是通过 HTML5 Canvas 纯代码实时绘制并转为 Three.js 贴图！
+
+1. 核心写法：
+   --------------------------------------------------
+   function createVibrantCourtTexture() {
+     const canvas = document.createElement('canvas');
+     canvas.width = 2048; canvas.height = 2048;
+     const ctx = canvas.getContext('2d');
+
+     // 使用 Canvas 2D API 绘制木纹背景、三分线、限制区...
+     ctx.fillStyle = '#b87333';
+     ctx.fillRect(0, 0, 2048, 2048);
+     // ...绘制线条...
+
+     return new THREE.CanvasTexture(canvas); // 关键：转为 3D 贴图材质！
+   }
+
+   const courtTex = createVibrantCourtTexture();
+   
+   // 开启各向异性过滤 (提升远距离倾斜视角下纹理清晰度)
+   courtTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+   const floorMat = new THREE.MeshStandardMaterial({ map: courtTex });
+
+
+--------------------------------------------------------------------------------
+五、外部 3D 模型加载 (GLTFLoader)
+--------------------------------------------------------------------------------
+
+项目中篮架与篮网是从 Blender 转换的 `shooting_goal.glb` 模型异步加载进来的。
+
+1. 核心写法：
+   --------------------------------------------------
+   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+   const gltfLoader = new GLTFLoader();
+   gltfLoader.load('./shooting_goal.glb', (gltf) => {
+     const blenderModel = gltf.scene;
+
+     // 遍历模型内部所有子节点 Mesh
+     blenderModel.traverse((child) => {
+       if (child.isMesh) {
+         child.castShadow = true;    // 让模型的篮框、后板产生阴影
+         child.receiveShadow = true; // 接收阴影
+       }
+     });
+
+     // 调整外来模型的位置、旋转与缩放
+     blenderModel.rotation.x = -Math.PI / 2;
+     blenderModel.scale.set(1.9, 1.9, 1.9);
+     blenderModel.position.set(0, -3.05, 0.05);
+
+     hoopGroup.add(blenderModel);
+   });
+
+
+--------------------------------------------------------------------------------
+六、三维空间向量 (THREE.Vector3) 与 视向控制
+--------------------------------------------------------------------------------
+
+1. THREE.Vector3 常用操作：
+   --------------------------------------------------
+   const p0 = new THREE.Vector3(0, 2.35, -0.15);
+
+   // 复制向量
+   const p1 = new THREE.Vector3().copy(p0);
+
+   // 向量三维空间距离计算
+   const dx = playerGroup.position.x - HOOP_CENTER.x;
+   const dz = playerGroup.position.z - HOOP_CENTER.z;
+   const dist = Math.hypot(dx, dz); // 或者 p1.distanceTo(p2)
+
+2. 转向朝向控制 (lookAt)：
+   --------------------------------------------------
+   // 让球员身体永远面向篮框中心
+   playerGroup.lookAt(HOOP_CENTER.x, playerGroup.position.y, HOOP_CENTER.z);
+
+
+--------------------------------------------------------------------------------
+七、轨道控制器 (OrbitControls) 与 光照 (Lighting)
+--------------------------------------------------------------------------------
+
+1. OrbitControls 鼠标交互控制器：
+   --------------------------------------------------
+   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+   const controls = new OrbitControls(camera, renderer.domElement);
+   controls.enableDamping = true;      // 开启阻尼 (手感更顺滑)
+   controls.dampingFactor = 0.05;      // 阻尼系数
+   controls.maxPolarAngle = Math.PI/2; // 限制镜头俯仰角 (防止视点穿透到地表下方)
+   controls.target.copy(targetPos);    // 设置相机旋转中心焦点
+
+   // 必须在 animate 渲染循环中更新！
+   controls.update();
+
+
+2. 聚光灯 (SpotLight) 烘托球场气氛：
+   --------------------------------------------------
+   const mainSpot = new THREE.SpotLight(0xfff7ed, 2.0); // (颜色, 强度)
+   mainSpot.position.set(4, 11, 1);
+   mainSpot.angle = Math.PI / 3;     // 聚光灯张角
+   mainSpot.penumbra = 0.5;          // 边缘虚化程度 (0 尖锐 ~ 1 极柔和)
+   mainSpot.castShadow = true;       // 开启投影
+   scene.add(mainSpot);
+
+
+================================================================================
+【总结】
+threetry 项目结构清晰，把 Three.js 的物体构建、骨骼组装、材质贴图、光影烘培与逻辑动画紧密结合，非常适合作为入门 3D WebGL 开发的参考范本！
+================================================================================
